@@ -2,8 +2,8 @@ import type { BotId } from '../../shared/protocol';
 import { BASE_PATH } from '../config';
 
 const PORTRAITS = {
-  witchdoctor: { file: 'witch-doctor-game.jpg', alt: 'Witch Doctor as rendered in the game', height: 280 },
-  tombstone: { file: 'tombstone-game.jpg', alt: 'Tombstone as rendered in the game', height: 320 },
+  witchdoctor: { file: 'cairn-c4.svg', alt: 'Cairn C4 with twin teal fenders and a front drum', height: 280 },
+  tombstone: { file: 'daybreak.svg', alt: 'Daybreak with a round amber shell and three-lobed rotor', height: 280 },
 } satisfies Record<BotId, { file: string; alt: string; height: number }>;
 
 export function BotPortrait({ botId, decorative = false }: { botId: BotId; decorative?: boolean }) {

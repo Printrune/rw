@@ -55,7 +55,7 @@ export function makeStageMaterials(scene: Scene): StageMaterials {
       ctx.lineWidth = 0.3 + rand() * 1.7; ctx.beginPath(); ctx.moveTo(x, y);
       ctx.lineTo(x + rand() * 80 - 40, y + rand() * 50 - 25); ctx.stroke();
     }
-    for (const [z, color, label] of [[-ARENA_LAYOUT.spawnZ, '#9a282a', 'RED SQUARE'], [ARENA_LAYOUT.spawnZ, '#234e83', 'BLUE SQUARE']] satisfies [number, string, string][]) {
+    for (const [z, color, label] of [[-ARENA_LAYOUT.spawnZ, '#9a282a', 'START 01'], [ARENA_LAYOUT.spawnZ, '#234e83', 'START 02']] satisfies [number, string, string][]) {
       const y = (z / 48 + 0.5) * size;
       ctx.fillStyle = color; ctx.fillRect(size / 2 - 3 * scale, y - 3 * scale, 6 * scale, 6 * scale);
       ctx.strokeStyle = '#b9b5a6'; ctx.lineWidth = 1.5; ctx.strokeRect(size / 2 - 3 * scale, y - 3 * scale, 6 * scale, 6 * scale);
@@ -63,8 +63,8 @@ export function makeStageMaterials(scene: Scene): StageMaterials {
       ctx.fillText(label, size / 2, y + 5);
     }
     ctx.fillStyle = 'rgba(239,239,224,.75)'; ctx.textAlign = 'center';
-    ctx.font = '900 75px Arial Black, Arial'; ctx.fillText('BATTLEBOTS', 512, 510);
-    ctx.font = 'bold 15px Arial'; ctx.fillText('ROBOT FIGHTING TIME', 512, 537);
+    ctx.font = '900 75px Arial Black, Arial'; ctx.fillText('CIRCUIT YARD', 512, 510);
+    ctx.font = 'bold 15px Arial'; ctx.fillText('ROBOT ARENA', 512, 537);
     for (const saw of KILLSAWS) {
       ctx.save(); ctx.translate((saw.position.x / 48 + 0.5) * size, (saw.position.z / 48 + 0.5) * size); ctx.rotate(-saw.yaw);
       ctx.strokeStyle = '#c4a332'; ctx.lineWidth = 2.3;
@@ -100,7 +100,7 @@ export function makeStageMaterials(scene: Scene): StageMaterials {
   const logoMap = canvasTexture(scene, 'battlebox-wall-signs', 1024, 128, (ctx) => {
     ctx.fillStyle = '#080c10'; ctx.fillRect(0, 0, 1024, 128);
     ctx.fillStyle = '#e8ece7'; ctx.font = '900 100px Arial Black, Arial'; ctx.textAlign = 'center';
-    ctx.fillText('BATTLEBOTS', 512, 102);
+    ctx.fillText('CIRCUIT YARD', 512, 102);
   });
   function pbr(name: string, color: string, metallic: number, roughness: number, map: DynamicTexture | null = brushedMap): PBRMaterial {
     const mat = new PBRMaterial(`stage-${name}`, scene);

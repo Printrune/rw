@@ -148,7 +148,7 @@ export function createArenaRoom(dependencies: RoomDependencies) {
       if (this.simulation.snapshot().phase.kind !== 'lobby') throw new ServerError(409, 'This match has already started.');
       this.simulation.addPlayer(client.sessionId, options.data.name, options.data);
       if (this.practice) {
-        this.simulation.addPlayer('practice-bot', 'House Robot', {
+        this.simulation.addPlayer('practice-bot', 'Practice AI', {
           botId: options.data.botId === 'witchdoctor' ? 'tombstone' : 'witchdoctor', paint: 'signature',
         });
         this.simulation.setReady('practice-bot', true);

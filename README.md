@@ -1,24 +1,24 @@
-# BattleBots Arena
+# Circuit Yard
 
-A mobile-first 3D arcade game with private online 1v1 matches, an AI practice opponent, and a chase camera. Choose Witch Doctor or Tombstone, pick a paint colour, and share a match link with a friend.
+A mobile-first 3D arcade game with private online 1v1 matches, an AI practice opponent, and a chase camera. Choose Cairn C4 or Daybreak, pick a paint colour, and share a match link with a friend.
 
 ## GitHub hosting, multiplayer and VR
 
 The GitHub Pages edition runs solo practice in a browser worker. It uses the same Rapier simulation, opponent, damage, hazards and rematches as the server build. Practice needs no game server or password. Online play connects the same Pages site to a separate game server; GitHub Pages cannot run that server itself. The website and source remain on GitHub.
 
-When the `GAME_SERVER_URL` repository variable is configured, the menu offers **Create match**, **Join friend**, and **Practice**. Players open the same `/bb/` site on their devices and share the four-digit room code or invitation link. No password or account is required. Both players select **I'm ready** to start. Without a configured server, the site continues to offer solo **Fight now**. [Free multiplayer setup](docs/multiplayer-hosting.md).
+When the `GAME_SERVER_URL` repository variable is configured, the menu offers **Create match**, **Join friend**, and **Practice**. Players open the same `/rw/` site on their devices and share the four-digit room code or invitation link. No password or account is required. Both players select **I'm ready** to start. Without a configured server, the site continues to offer solo **Fight now**. [Free multiplayer setup](docs/multiplayer-hosting.md).
 
-Play the free edition at [printrune.github.io/bb](https://printrune.github.io/bb/).
+Play the free edition at [printrune.github.io/rw](https://printrune.github.io/rw/).
 
-Online multiplayer is now enabled at that same address. The Free Render server allows up to ten private two-player matches at a time; Practice remains available independently. The first online connection after inactivity can take about a minute while the server wakes. See [release verification](docs/verification.md) for the measured capacity and its limits.
+Online play requires a configured game server. Solo practice runs locally.
 
-Build the static edition with `pnpm build:pages`. The output is `dist/pages`, with assets rooted at `/bb/`. The Pages workflow publishes it over HTTPS from `codex/arena-demo`.
+Build the static edition with `pnpm build:pages`. The output is `dist/pages`, with assets rooted at `/rw/`. The Pages workflow publishes it over HTTPS from `codex/arena-demo`.
 
 In a compatible headset browser, start a match and select **VR**. Practice waits in the lobby before combat. Version 0.7.5 uses a third-person chase view with native head tracking and a thin, read-only health and clock strip. VR has no screen buttons or pointer rays. The left stick drives. Right A or the right trigger readies, toggles the weapon or requests a rematch, depending on match state. Right B operates recovery, left X uses pulverizers and left Y recenters. Exit through the headset's native system menu.
 
 The user confirmed working immersive VR on a physical Quest 3 with v0.7.4 and confirmed that the v0.7.5 behind-the-bot view looks right. Other headsets use runtime WebXR detection and require usable gamepad controls. Compatibility and sustained frame rate remain unverified on those devices. See [VR support and setup](docs/vr-support.md).
 
-The menu shows the actual game models in the live preview and selection pictures. **Customize** contains driver name and paint. **Bot** shows the selected game model and **Arena** shows the BattleBox. [Portrait capture workflow](docs/menu-photo-sources.md).
+The garage has illustrated roster cards and an interactive 3D preview. Select **Customize** to change your driver name or paint.
 
 ## Run locally
 
@@ -39,7 +39,7 @@ On a phone, rotate to landscape during a match. Use the left stick to drive and 
 
 On a keyboard, use WASD or the arrow keys to drive, Space to toggle the weapon, R to recover, and H to operate your two corner pulverizers. The same controls have touch buttons. Sound is off initially. Use the speaker button to enable it.
 
-In the garage, select **Bot**, then drag the view to inspect the game model from different angles. Use the mouse wheel to zoom. Witch Doctor has an active ribcage self-righter. Tombstone drives inverted and has no active self-righting control. Weapons spin up gradually, coast after power is cut, and lose speed after impacts.
+In the garage, select **Bot**, then drag the view to inspect the game model from different angles. Use the mouse wheel to zoom. Cairn C4 has a lifting hatch. Daybreak drives inverted and has no active self-righting control. Weapons spin up gradually, coast after power is cut, and lose speed after impacts.
 
 Matches last three minutes. A knockout ends a match immediately. Otherwise, the bot with more health wins. Equal health produces a draw.
 
@@ -51,11 +51,11 @@ Hits damage individual wheels, armor panels and the weapon assembly at the conta
 
 Watch the wheel indicators and weapon status beside the hull display. A damaged weapon spins up more slowly, and a destroyed motor cannot restart its rotor. Stored spinner inertia still coasts down. Rematches repair every component and remove debris. Damage and detached parts are server-owned and survive reconnecting. Durability and handling penalties are tuned for play rather than measured failure loads.
 
-Hull life is shown as current/100 in the top HUD and above each bot. Bars turn amber and red as life falls, with a short trailing strip showing recent damage. Witch Doctor's vertical weapon can launch and pitch opponents; Tombstone's horizontal bar cuts sideways and recoils. Off-center hits create rotation. Airborne bots follow gravity and cannot accelerate by steering in empty space. Hard floor landings can cause further localized damage; normal rolling and small floor bumps do not.
+Hull life is shown as current/100 in the top HUD and above each bot. Bars turn amber and red as life falls, with a short trailing strip showing recent damage. Cairn C4's vertical weapon can launch and pitch opponents; Daybreak's three-lobed rotor cuts sideways and recoils. Off-center hits create rotation. Airborne bots follow gravity and cannot accelerate by steering in empty space. Hard floor landings can cause further localized damage; normal rolling and small floor bumps do not.
 
-The BattleBox reconstructs the WCVII-era enclosure, worn steel floor, clear protective panels, corner pulverizers and Upper Deck. The screws operate throughout combat and reverse when a robot jams them. Each team operates two corner hammers. Killsaws stay retracted for the first two minutes, then warn before rising beneath nearby robots in the final minute. Arena damage and lifting impulses run on the server. Hazard hits are tracked separately from weapon-hit counts.
+The arena has a steel floor, a raised platform and corner hammers. The screws operate throughout combat and reverse when a robot jams them. Each team operates two corner hammers. Floor saws stay retracted for the first two minutes, then warn before rising beneath nearby robots in the final minute. Arena damage and lifting impulses run on the server. Hazard hits are tracked separately from weapon-hit counts.
 
-Select **Arena** in the garage for a full-arena view. Drag to orbit and scroll to zoom. [Arena sources](docs/arena-references.md) distinguish verified dimensions and operation from approximate hazard positions and force values.
+Select **Arena** in the garage for a full-arena view. Drag to orbit and scroll to zoom.
 
 ## Verify changes
 
@@ -101,13 +101,13 @@ The public repository exposes the source code, and anyone can create or join a m
 
 ## Current boundaries
 
-The models reconstruct WCVII Witch Doctor and classic 2021 Tombstone from nine primary-source reference photos. They include mechanical frame details, rubber tyres, PBR metal and paint, and locally bundled photo-derived signature graphics. [Photo references and mechanical sources](docs/bot-references.md) document the selected configurations.
+Cairn C4 and Daybreak use original procedural models and paint schemes.
 
 Wheel traction, spinner contact volumes, recoil, coasting, gyroscopic effects, inverted driving, and motor-driven recovery run on the server. Dimensions and force coefficients are game-space approximations rather than team CAD or measured telemetry. Paint changes appearance only.
 
 Match state is temporary and resets when the server restarts. Guests can reconnect to their seat for 15 seconds after a dropped connection. Local configuration defaults to four rooms. The free Render deployment allows ten rooms. For that deployment, set `VERIFY_LOAD_ROOMS=10` and `VERIFY_LOAD_COMBAT=1` when running the load check. A Pages tab that is refreshed must rejoin through its invitation; a brief connection drop reconnects automatically while the page stays open.
 
-The game has no age gate or date-of-birth collection. Accounts, payments, public matchmaking, spectators, team battles, and real-show activities are future work.
+The game has no age gate or date-of-birth collection. Accounts, payments, public matchmaking, spectators, team battles, and tournaments are future work.
 
 The client uses React and Babylon.js. Colyseus owns rooms, authentication checks, and transport. A separate Rapier simulation owns combat. Shared Zod schemas validate network input and snapshots.
 

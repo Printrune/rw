@@ -1,11 +1,11 @@
 import { spawnSync } from 'node:child_process';
 
 const owner = 'Printrune';
-const repository = 'bb';
+const repository = 'rw';
 const execute = process.argv.includes('--publish');
 const publishPages = process.argv.includes('--pages');
 const commitMessage = process.argv.find((argument) => argument.startsWith('--message='))?.slice('--message='.length)
-  || 'Build mobile BattleBots arena with private multiplayer';
+  || 'Build Circuit Yard with private multiplayer';
 
 function git(args, options = {}) {
   const result = spawnSync('git', args, { encoding: 'utf8', env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'Never' }, ...options });
@@ -35,7 +35,7 @@ if (!execute) {
   process.exit(0);
 }
 if (repositoryResponse.status === 404) {
-  const created = await github('/user/repos', { method: 'POST', body: JSON.stringify({ name: repository, private: false, description: 'Mobile-first 3D BattleBots arcade arena. Private online 1v1 with four-digit match codes, practice, and touch controls.' }) });
+  const created = await github('/user/repos', { method: 'POST', body: JSON.stringify({ name: repository, private: false, description: 'Mobile-first 3D robot arcade arena. Private online 1v1 with four-digit match codes, practice, and touch controls.' }) });
   if (!created.ok) throw new Error(`Repository creation failed: ${created.status} ${await created.text()}`);
 } else if (!repositoryResponse.ok) {
   throw new Error(`Cannot inspect repository: ${repositoryResponse.status}`);

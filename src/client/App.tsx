@@ -26,7 +26,7 @@ const WHEEL_LABELS: Partial<Record<DamagePartId, string>> = {
 };
 
 function storedName(): string {
-  try { return localStorage.getItem('battlebots:driver') || 'Driver'; } catch { return 'Driver'; }
+  try { return localStorage.getItem('circuit-yard:driver') || 'Driver'; } catch { return 'Driver'; }
 }
 
 function initialRoom(): string { return new URLSearchParams(window.location.search).get('room') ?? ''; }
@@ -57,7 +57,7 @@ function Modal({ title, children, onClose }: { title: string; children: ReactNod
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     }}>
-      <div className="modal-top"><span className="eyebrow">BATTLEBOTS / ARENA</span>{onClose ? <button className="icon-button" onClick={onClose} aria-label="Close"><Icon name="close" /></button> : null}</div>
+      <div className="modal-top"><span className="eyebrow">CIRCUIT YARD</span>{onClose ? <button className="icon-button" onClick={onClose} aria-label="Close"><Icon name="close" /></button> : null}</div>
       <h2>{title}</h2>
       {children}
     </div>
@@ -151,7 +151,7 @@ export function App() {
   const local = snapshot?.players.find((player) => player.id === myId);
   const opponent = snapshot?.players.find((player) => player.id !== myId);
   const localBot = local ? BOTS[local.botId] : selectedBot;
-  const botVersion = botId === 'witchdoctor' ? 'WCVII · 2023' : 'CLASSIC · 2021';
+  const botVersion = botId === 'witchdoctor' ? 'FOUR-WHEEL CRAWLER' : 'RADIAL CHASSIS';
   const phase = snapshot?.phase;
   const fighting = phase?.kind === 'fighting';
   const weaponIntegrity = local ? partIntegrity(local.damage, 'weapon') : 1;
@@ -417,7 +417,7 @@ export function App() {
 
   function selection(practice: boolean): JoinOptions {
     const name = driverName.trim() || 'Driver';
-    try { localStorage.setItem('battlebots:driver', name); } catch { /* Storage is optional. */ }
+    try { localStorage.setItem('circuit-yard:driver', name); } catch { /* Storage is optional. */ }
     return { botId, paint, name, practice };
   }
 
@@ -503,42 +503,42 @@ export function App() {
 
   return <div className={`app ${inRoom ? 'app--match' : ''} ${immersive ? 'app--vr' : ''}`}>
     <header className="lobby-header" hidden={inRoom}>
-      <a href={BASE_PATH} className="wordmark" aria-label="BattleBots Arena home"><span>BATTLE<span className="wordmark-bots">BOTS</span><sup>®</sup></span><small>ARENA</small></a>
+      <a href={BASE_PATH} className="wordmark" aria-label="Circuit Yard home"><img src={`${BASE_PATH}favicon.svg`} width="36" height="36" alt="" /><span>Circuit Yard</span></a>
       <div className="lobby-header-right"><span className="lobby-edition"><i /> {STATIC_HOSTING ? 'FREE TO PLAY' : 'FRIENDS. RIVALS. ROBOTS.'}</span><button className="icon-button" onClick={() => setMuted(!muted)} aria-label={muted ? 'Turn sound on' : 'Mute sound'}><Icon name={muted ? 'muted' : 'sound'} /></button></div>
     </header>
 
     <main className={inRoom ? 'match-main' : 'lobby-main'}>
       <section className="lobby-intro" hidden={inRoom}>
-        <div><p className="lobby-kicker">IT'S ROBOT FIGHTING TIME</p><h1>PICK YOUR BOT.<br /><span>OWN THE BOX.</span></h1></div>
+        <div><p className="lobby-kicker">ROBOT GARAGE</p><h1>Choose your<br /><span>machine.</span></h1></div>
         <div className="lobby-match-facts"><span><strong>250</strong> LB MACHINES</span><span><strong>3:00</strong> ON THE CLOCK</span><span><Icon name="vr" size={27} />VR READY</span></div>
       </section>
 
       <div className="arena-layout">
-        <section className={`arena-stage ${inRoom ? 'arena-stage--match' : 'lobby-stage'}`} aria-label={inRoom ? '3D BattleBox arena' : `${selectedBot.name} preview`}>
+        <section className={`arena-stage ${inRoom ? 'arena-stage--match' : 'lobby-stage'}`} aria-label={inRoom ? '3D robot arena' : `${selectedBot.name} preview`}>
           <canvas ref={canvas} className="arena-canvas" aria-label="Live 3D robot arena" />
-          {!rendererReady && !rendererError ? <div className="arena-loading"><span className="loader" /><span>POWERING UP THE BATTLEBOX</span></div> : null}
+          {!rendererReady && !rendererError ? <div className="arena-loading"><span className="loader" /><span>POWERING UP THE ARENA</span></div> : null}
           {rendererError ? <div className="arena-loading arena-failed"><Icon name="help" size={30} /><strong>Let’s get your arena running.</strong><p>{rendererError}</p><button className="button button-secondary" onClick={() => window.location.reload()}>RELOAD ARENA</button></div> : null}
 
           {!inRoom ? <>
-            <div className="lobby-stage-top"><span className="lobby-preview-label">{overview ? 'THE BATTLEBOX' : 'LIVE GAME PREVIEW'}</span><div className="preview-switch" role="group" aria-label="Preview view">
+            <div className="lobby-stage-top"><span className="lobby-preview-label">{overview ? 'THE ARENA' : 'LIVE GAME PREVIEW'}</span><div className="preview-switch" role="group" aria-label="Preview view">
               <button aria-pressed={previewMode === 'robot'} onClick={() => setPreviewMode('robot')}>Bot</button>
               <button aria-pressed={overview} onClick={() => setPreviewMode('arena')}>Arena</button>
             </div></div>
-            <div className="lobby-stage-caption"><div><span className="lobby-bot-edition">{overview ? '48 × 48 FT · ACTIVE HAZARDS' : botVersion}</span><h2>{overview ? 'THE BATTLEBOX' : selectedBot.name}</h2></div><span className="lobby-bot-number" aria-hidden="true">{overview ? '48' : selectedBot.number}</span></div>
+            <div className="lobby-stage-caption"><div><span className="lobby-bot-edition">{overview ? '48 × 48 FT · ACTIVE HAZARDS' : botVersion}</span><h2>{overview ? 'THE ARENA' : selectedBot.name}</h2></div><span className="lobby-bot-number" aria-hidden="true">{overview ? '48' : selectedBot.number}</span></div>
           </> : <>
-            <div className="match-header"><HealthBar player={local} local /><div className="match-clock"><span>{phase?.kind === 'finished' ? 'MATCH ENDED' : phase?.kind === 'fighting' ? 'ROUND 01' : 'BATTLEBOTS ARENA'}</span><strong>{phase?.kind === 'finished' ? 'FINAL' : phase?.kind === 'fighting' ? formatTime(phase.seconds) : formatTime(MATCH_SECONDS)}</strong><span className={`connection-label ${status === 'connected' || phase?.kind === 'finished' ? '' : 'connection-label--lost'}`}><i />{phase?.kind === 'finished' ? 'COMPLETE' : status === 'connected' ? 'LIVE' : status.toUpperCase()}</span></div><HealthBar player={opponent} /></div>
-            {fighting ? <div className={`arena-hazards ${sawCutting ? 'arena-hazards--cutting' : sawWarning ? 'arena-hazards--warning' : ''}`} aria-label="Arena hazard status"><span className="hazard-saws"><i />KILLSAWS {sawUnlockIn > 0 ? <>IN <strong>{formatTime(sawUnlockIn)}</strong></> : <strong>{sawCutting ? 'CUTTING' : sawWarning ? 'WARNING' : 'ARMED'}</strong>}</span><span className="hazard-screws">SCREWS <strong>{snapshot?.arena.hazards.some((hazard) => hazard.kind === 'screw' && hazard.active) ? 'LIVE' : 'STANDBY'}</strong></span></div> : null}
+            <div className="match-header"><HealthBar player={local} local /><div className="match-clock"><span>{phase?.kind === 'finished' ? 'MATCH ENDED' : phase?.kind === 'fighting' ? 'ROUND 01' : 'CIRCUIT YARD'}</span><strong>{phase?.kind === 'finished' ? 'FINAL' : phase?.kind === 'fighting' ? formatTime(phase.seconds) : formatTime(MATCH_SECONDS)}</strong><span className={`connection-label ${status === 'connected' || phase?.kind === 'finished' ? '' : 'connection-label--lost'}`}><i />{phase?.kind === 'finished' ? 'COMPLETE' : status === 'connected' ? 'LIVE' : status.toUpperCase()}</span></div><HealthBar player={opponent} /></div>
+            {fighting ? <div className={`arena-hazards ${sawCutting ? 'arena-hazards--cutting' : sawWarning ? 'arena-hazards--warning' : ''}`} aria-label="Arena hazard status"><span className="hazard-saws"><i />FLOOR SAWS {sawUnlockIn > 0 ? <>IN <strong>{formatTime(sawUnlockIn)}</strong></> : <strong>{sawCutting ? 'CUTTING' : sawWarning ? 'WARNING' : 'ARMED'}</strong>}</span><span className="hazard-screws">SCREWS <strong>{snapshot?.arena.hazards.some((hazard) => hazard.kind === 'screw' && hazard.active) ? 'LIVE' : 'STANDBY'}</strong></span></div> : null}
             {fighting && countedOutPlayer ? <div className={`countout-notice ${countedOutPlayer.id === myId ? 'countout-notice--local' : ''}`} role="status" aria-live="off"><strong>{countoutRemaining}</strong><div><span>{countedOutPlayer.id === myId ? 'MOBILITY LOST' : 'OPPONENT IMMOBILIZED'}</span><small>COUNT OUT</small></div></div> : null}
             {fighting && damageNotice ? <div className="damage-notice" role="status"><Icon name="warning" size={19} /><div><strong>{damageNotice.title}</strong><span>{damageNotice.detail}</span></div></div> : null}
             <div className="match-utility"><button className="vr-button" disabled={!immersive && !canEnterVR} aria-label={immersive ? "Exit VR" : canEnterVR ? "Enter VR" : "VR unavailable"} title={!immersive && !canEnterVR ? "VR unavailable" : undefined} onClick={() => { if (immersive) void renderer.current?.exitVR().catch(() => undefined); else if (canEnterVR) void enterVR(); }}><Icon name="vr" size={20} /><span>{immersive ? "EXIT VR" : vrStatus.kind === "entering" ? "STARTING" : "VR"}</span></button>{vrAttempted && !immersive ? <button className="icon-button" onClick={() => void copyVRReport()} aria-label="Copy VR report" title="VR report"><Icon name="copy" /></button> : null}<button className="icon-button" onClick={() => setMuted(!muted)} aria-label={muted ? 'Turn sound on' : 'Mute sound'}><Icon name={muted ? 'muted' : 'sound'} /></button><button className="icon-button" onClick={() => void leaveMatch()} aria-label="Leave match"><Icon name="exit" /></button></div>
             {(phase?.kind === 'lobby' || (!phase && roomId)) ? <div className="match-overlay match-overlay--lobby"><div className="lobby-panel">
-              <span className="eyebrow"><span className="status-dot" />{isPractice ? 'PRACTICE READY' : 'YOUR BATTLEBOX IS READY'}</span>
+              <span className="eyebrow"><span className="status-dot" />{isPractice ? 'PRACTICE READY' : 'YOUR ARENA IS READY'}</span>
               {!isPractice ? <MatchInvite key={roomId} roomId={roomId} inviteUrl={inviteUrl} /> : null}
               <h2>{isPractice ? 'Ready to rumble?' : opponent ? 'Both bots are here.' : 'Waiting for a challenger.'}</h2>
               <div className="lobby-seats"><span><i className={local?.ready ? 'is-ready' : ''} />{local?.name ?? 'You'} {local?.ready ? '· READY' : ''}</span><span><i className={opponent?.ready ? 'is-ready' : ''} />{opponent?.name ?? 'Waiting for opponent'} {opponent?.ready ? '· READY' : ''}</span></div>
               <button className="button button-primary" disabled={!local || local.ready || status !== 'connected'} onClick={() => connection.current?.ready()}>{local?.ready ? <><Icon name="check" /> READY TO RUMBLE</> : <>I’M READY <Icon name="arrow" /></>}</button>
             </div></div> : null}
-            {phase?.kind === 'countdown' ? <div className="countdown-overlay"><span>IT’S ROBOT FIGHTING TIME</span><strong key={Math.ceil(phase.seconds)}>{Math.max(1, Math.ceil(phase.seconds))}</strong><span>COUNTDOWN</span></div> : null}
+            {phase?.kind === 'countdown' ? <div className="countdown-overlay"><span>MATCH STARTS IN</span><strong key={Math.ceil(phase.seconds)}>{Math.max(1, Math.ceil(phase.seconds))}</strong><span>COUNTDOWN</span></div> : null}
             {result && !resultVisible ? <div className="finish-callout" role="status">{result.reason === 'draw' ? 'DOUBLE KNOCKOUT' : result.reason === 'timeout' ? 'TIME DECISION' : 'ROBOT DESTROYED'}</div> : null}
             {result && resultVisible ? <div className="match-overlay"><div className="result-panel"><span className="eyebrow">{result.winnerId === myId ? 'THE WINNER’S CIRCLE' : result.winnerId === null ? 'DRAW' : 'EVERY GREAT BOT GETS REBUILT'}</span><h2>{resultTitle}</h2><span className="result-method">{result.reason === 'knockout' ? 'KNOCKOUT' : result.reason === 'timeout' ? 'TIME DECISION' : result.reason === 'forfeit' ? 'FORFEIT' : result.reason.toUpperCase()}</span><div className="result-stats"><div><strong>{Math.round(local?.damageDealt ?? 0)}</strong><span>DAMAGE DEALT</span></div><div><strong>{local?.hits ?? 0}</strong><span>HITS LANDED</span></div><div><strong>{Math.ceil(local?.health ?? 0)}%</strong><span>HULL REMAINING</span></div></div><button className="button button-primary" disabled={rematchPending || status !== 'connected'} onClick={() => { connection.current?.rematch(); setRematchPending(true); }}>{rematchPending ? 'WAITING FOR OPPONENT' : 'RUN IT BACK'}<Icon name="recover" /></button><button className="text-button" onClick={() => void leaveMatch()}>BACK TO THE GARAGE <Icon name="arrow" size={16} /></button></div></div> : null}
             {status === 'reconnecting' || status === 'disconnected' ? <div className="connection-notice" role="status"><span className="loader" /><div><strong>{status === 'reconnecting' ? 'Reconnecting to your arena' : 'Connection interrupted'}</strong><span>Your bot stops safely while disconnected.</span></div>{status === 'disconnected' ? <button className="button button-secondary" onClick={() => { acceptSnapshots.current = true; void connection.current?.reconnect(); }}>RETRY</button> : null}</div> : null}
@@ -546,8 +546,8 @@ export function App() {
               <div className="drive-control"><Joystick disabled={!fighting} onChange={(throttle, steer) => { input.current.throttle = throttle; input.current.steer = steer; renderer.current?.setInput({ ...input.current }); }} /><span>DRIVE</span></div>
               <div className="weapon-controls">
                 <div className="aux-controls">
-                  {localBot.physics.selfRight ? <button className="recover-control" disabled={!fighting || !local || local.recovering || local.recoveryCooldown > 0} onClick={recover} aria-label={local?.recovering ? 'Witch Doctor is self-righting' : local && local.recoveryCooldown > 0 ? `Self-righting available in ${Math.ceil(local.recoveryCooldown)} seconds` : 'Activate Witch Doctor self-righting'}><Icon name="recover" size={23} /><span>{local?.recovering ? 'RIGHTING…' : local && local.recoveryCooldown > 0 ? `${Math.ceil(local.recoveryCooldown)}s` : 'SELF RIGHT'}</span>{local?.recovering ? <small>{Math.round(local.recoveryProgress * 100)}%</small> : null}</button> : <div className="recover-control recover-control--passive" role="note" aria-label="Tombstone can drive upside down. It has no active self-righting control."><Icon name="rotate" size={23} /><span>INVERTIBLE</span><small>{local?.inverted ? 'UPSIDE DOWN' : 'PASSIVE'}</small></div>}
-                  <button className={`pulverizer-control ${hammerMoving ? 'pulverizer-control--moving' : ''}`} disabled={!fighting || status !== 'connected' || hammers.length !== 2 || hammerMoving || hammerCooldown > 0} onClick={pulverize} aria-label={hammerMoving ? 'Your two assigned pulverizers are swinging' : hammerCooldown > 0 ? `Pulverizers ready in ${Math.ceil(hammerCooldown)} seconds` : 'Trigger both assigned corner pulverizers'}><Icon name="hammer" size={21} /><span>PULVERIZERS</span><small>{hammerMoving ? 'SWINGING' : hammerCooldown > 0 ? `${Math.ceil(hammerCooldown)}s` : 'READY'}</small></button>
+                  {localBot.physics.selfRight ? <button className="recover-control" disabled={!fighting || !local || local.recovering || local.recoveryCooldown > 0} onClick={recover} aria-label={local?.recovering ? 'Cairn C4 is self-righting' : local && local.recoveryCooldown > 0 ? `Self-righting available in ${Math.ceil(local.recoveryCooldown)} seconds` : 'Activate Cairn C4 self-righting'}><Icon name="recover" size={23} /><span>{local?.recovering ? 'RIGHTING…' : local && local.recoveryCooldown > 0 ? `${Math.ceil(local.recoveryCooldown)}s` : 'SELF RIGHT'}</span>{local?.recovering ? <small>{Math.round(local.recoveryProgress * 100)}%</small> : null}</button> : <div className="recover-control recover-control--passive" role="note" aria-label="Daybreak can drive upside down. It has no active self-righting control."><Icon name="rotate" size={23} /><span>INVERTIBLE</span><small>{local?.inverted ? 'UPSIDE DOWN' : 'PASSIVE'}</small></div>}
+                  <button className={`pulverizer-control ${hammerMoving ? 'pulverizer-control--moving' : ''}`} disabled={!fighting || status !== 'connected' || hammers.length !== 2 || hammerMoving || hammerCooldown > 0} onClick={pulverize} aria-label={hammerMoving ? 'Your two assigned hammers are swinging' : hammerCooldown > 0 ? `Hammers ready in ${Math.ceil(hammerCooldown)} seconds` : 'Trigger both assigned corner hammers'}><Icon name="hammer" size={21} /><span>HAMMERS</span><small>{hammerMoving ? 'SWINGING' : hammerCooldown > 0 ? `${Math.ceil(hammerCooldown)}s` : 'READY'}</small></button>
                 </div>
                 <button className={`weapon-control ${weaponOn ? 'weapon-control--active' : ''} ${weaponDestroyed ? 'weapon-control--destroyed' : weaponIntegrity < 0.5 ? 'weapon-control--damaged' : ''}`} disabled={!fighting || weaponDestroyed} onClick={toggleWeapon} aria-pressed={weaponOn && !weaponDestroyed} aria-label={weaponDestroyed ? 'Weapon destroyed. It cannot spin up.' : weaponIntegrity < 0.5 ? 'Toggle damaged weapon' : 'Toggle weapon'}><Icon name="weapon" size={29} /><span>{weaponDestroyed ? 'WEAPON OUT' : weaponOn ? 'WEAPON ON' : 'SPIN UP'}</span><small className="weapon-readout"><span>{Math.round(local?.weaponRpm ?? 0).toLocaleString('en-GB')} RPM</span>{weaponIntegrity < 0.5 ? <strong>{weaponDestroyed ? 'OUT' : 'DEGRADED'}</strong> : null}</small></button>
               </div>
@@ -564,10 +564,10 @@ export function App() {
             </button>)}
           </div>
           <div className="lobby-specs" aria-label={`${selectedBot.name} capabilities`}>
-            <div><span>DRIVE</span><strong>{selectedBot.physics.wheelZ.length * 2} wheels</strong></div><div><span>WEAPON</span><strong>{selectedBot.weapon.kind === 'vertical-disc' ? 'Vertical disc' : 'Horizontal bar'}</strong></div><div><span>RECOVERY</span><strong>{selectedBot.physics.selfRight ? 'Self-righting' : 'Invertible'}</strong></div>
+            <div><span>DRIVE</span><strong>{selectedBot.physics.wheelZ.length * 2} wheels</strong></div><div><span>WEAPON</span><strong>{selectedBot.weapon.kind === 'vertical-disc' ? 'Front drum' : 'Three-lobed rotor'}</strong></div><div><span>RECOVERY</span><strong>{selectedBot.physics.selfRight ? 'Self-righting' : 'Invertible'}</strong></div>
           </div>
           <div className="lobby-play">
-            <div className="lobby-mode"><span>{MULTIPLAYER_AVAILABLE ? 'PRIVATE MATCH' : 'SOLO PRACTICE'}</span><span>{MULTIPLAYER_AVAILABLE ? 'You vs. a friend' : 'You vs. House Robot'}</span></div>
+            <div className="lobby-mode"><span>{MULTIPLAYER_AVAILABLE ? 'PRIVATE MATCH' : 'SOLO PRACTICE'}</span><span>{MULTIPLAYER_AVAILABLE ? 'You vs. a friend' : 'You vs. Practice AI'}</span></div>
             <button className="button button-primary lobby-play-button" onClick={() => MULTIPLAYER_AVAILABLE ? requestOnline('create') : void createMatch(true)} disabled={isBusy || !rendererReady}><span>{isBusy ? busy.toUpperCase() : !rendererReady ? 'PREPARING ARENA…' : MULTIPLAYER_AVAILABLE ? 'CREATE MATCH' : 'FIGHT NOW'}</span>{!rendererReady || isBusy ? <span className="loader" /> : <Icon name="arrow" size={25} />}</button>
             {MULTIPLAYER_AVAILABLE ? <div className="lobby-other-modes"><button className="button button-secondary" onClick={() => requestOnline('join')} disabled={isBusy || !rendererReady}>JOIN FRIEND <Icon name="link" size={16} /></button><button className="button button-secondary" onClick={() => void createMatch(true)} disabled={isBusy || !rendererReady || (!STATIC_HOSTING && authentication !== 'authenticated')}>PRACTICE <Icon name="arrow" size={16} /></button></div> : null}
           </div>
@@ -581,17 +581,17 @@ export function App() {
 
     </main>
 
-    <footer className="lobby-footer" hidden={inRoom}><span>STEEL. SPARKS. TOTAL DESTRUCTION.</span><span>BATTLEBOTS ARENA <span>V0.8.4</span></span></footer>
+    <footer className="lobby-footer" hidden={inRoom}><span>ROBOT ARENA</span><span>CIRCUIT YARD <span>V0.8.4</span></span></footer>
 
     {error ? <div className="toast" role="alert"><Icon name="help" size={18} /><span>{error}</span><button className="icon-button" onClick={() => setError('')} aria-label="Dismiss message"><Icon name="close" size={16} /></button></div> : null}
 
     {vrReport ? <Modal title="VR report" onClose={() => setVRReport(null)}><textarea className="text-input vr-report" aria-label="VR report" readOnly value={vrReport} onFocus={(event) => event.currentTarget.select()} /></Modal> : null}
 
-    {authOpen && authentication !== 'authenticated' ? <Modal title={authentication === 'checking' ? 'Opening the BattleBox.' : 'The arena is warming up.'} onClose={STATIC_HOSTING ? closeAuthentication : undefined}>
+    {authOpen && authentication !== 'authenticated' ? <Modal title={authentication === 'checking' ? 'Opening the arena.' : 'The arena is warming up.'} onClose={STATIC_HOSTING ? closeAuthentication : undefined}>
       {authentication === 'checking' ? <div className="session-loading"><span className="loader" /><p>Connecting to the arena server. The first connection can take a minute.</p></div> : <><p>{authError}</p><button className="button button-primary" onClick={() => void checkSession()}>TRY AGAIN <Icon name="recover" /></button></>}
     </Modal> : null}
 
-    {joinOpen && authentication === 'authenticated' ? <Modal title="Meet in the BattleBox." onClose={() => setJoinOpen(false)}><form onSubmit={(event) => void joinMatch(event)}><label className="field-label" htmlFor="room-code">4-DIGIT ROOM CODE OR INVITATION LINK</label><input id="room-code" className="text-input" value={joinCode} onChange={(event) => setJoinCode(event.target.value)} placeholder="0000" inputMode="numeric" spellCheck={false} autoCapitalize="none" required autoComplete="off" /><div className="join-selection"><span className="join-bot-photo"><BotPortrait botId={botId} decorative /></span><div><small>YOUR MACHINE</small><strong>{selectedBot.name}</strong><span>{driverName.trim() || 'Driver'}</span></div></div><button className="button button-primary" disabled={isBusy}>{isBusy ? 'JOINING…' : 'JOIN THE ARENA'}<Icon name="arrow" /></button></form></Modal> : null}
+    {joinOpen && authentication === 'authenticated' ? <Modal title="Meet in the arena." onClose={() => setJoinOpen(false)}><form onSubmit={(event) => void joinMatch(event)}><label className="field-label" htmlFor="room-code">4-DIGIT ROOM CODE OR INVITATION LINK</label><input id="room-code" className="text-input" value={joinCode} onChange={(event) => setJoinCode(event.target.value)} placeholder="0000" inputMode="numeric" spellCheck={false} autoCapitalize="none" required autoComplete="off" /><div className="join-selection"><span className="join-bot-photo"><BotPortrait botId={botId} decorative /></span><div><small>YOUR MACHINE</small><strong>{selectedBot.name}</strong><span>{driverName.trim() || 'Driver'}</span></div></div><button className="button button-primary" disabled={isBusy}>{isBusy ? 'JOINING…' : 'JOIN THE ARENA'}<Icon name="arrow" /></button></form></Modal> : null}
 
 
   </div>;

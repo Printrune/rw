@@ -65,12 +65,10 @@ export interface BotDefinition {
 
 export const BOTS: Record<BotId, BotDefinition> = {
   witchdoctor: {
-    id: 'witchdoctor', name: 'Witch Doctor', category: 'VERTICAL SPINNER',
-    tagline: 'Four-wheel drive. A devastating vertical drisc.', number: '01', speed: 7.8,
+    id: 'witchdoctor', name: 'Cairn C4', category: 'VERTICAL SPINNER',
+    tagline: 'A compact crawler with a lifting hatch and a front drum.', number: '01', speed: 7.8,
     turnSpeed: 2.35, damage: 23, weaponReach: 2.8, weaponCooldown: 0.32,
-    accent: '#75bf35', stats: { power: 4, speed: 5, armor: 3 },
-    // Game-space proportions reconstructed from the WCVII reference photographs.
-    // Drive/weapon tuning is an approximation, not unpublished team CAD or telemetry.
+    accent: '#24b4ad', stats: { power: 4, speed: 5, armor: 3 },
     physics: {
       mass: 113.4, halfExtents: { x: 0.95, y: 0.22, z: 0.95 },
       chassisOffset: { x: 0, y: -0.12, z: -0.14 }, wheelRadius: 0.46,
@@ -86,10 +84,10 @@ export const BOTS: Record<BotId, BotDefinition> = {
     },
   },
   tombstone: {
-    id: 'tombstone', name: 'Tombstone', category: 'HORIZONTAL SPINNER',
-    tagline: 'Two wheels. One massive horizontal bar.', number: '02', speed: 6.4,
+    id: 'tombstone', name: 'Daybreak', category: 'HORIZONTAL SPINNER',
+    tagline: 'A round armored shell with a sweeping three-lobed rotor.', number: '02', speed: 6.4,
     turnSpeed: 2.65, damage: 31, weaponReach: 3.4, weaponCooldown: 0.45,
-    accent: '#89928e', stats: { power: 5, speed: 3, armor: 4 },
+    accent: '#efa647', stats: { power: 5, speed: 3, armor: 4 },
     physics: {
       mass: 113.4, halfExtents: { x: 0.97, y: 0.22, z: 0.65 },
       chassisOffset: { x: 0, y: -0.18, z: -0.70 }, wheelRadius: 0.62,

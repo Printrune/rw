@@ -33,7 +33,7 @@ const PARTS: Record<BotId, DamagePartDefinition[]> = {
     wheel('wheel-rear-left', 'Left rear wheel', 'left', 44), wheel('wheel-rear-right', 'Right rear wheel', 'right', 44),
     wheel('wheel-front-left', 'Left front wheel', 'left', 44), wheel('wheel-front-right', 'Right front wheel', 'right', 44),
     ...ARMOR,
-    { id: 'armor-top', kind: 'armor', label: 'Ribcage armor', side: 'center', durability: 58, detachable: false },
+    { id: 'armor-top', kind: 'armor', label: 'Hatch armor', side: 'center', durability: 58, detachable: false },
     { id: 'weapon', kind: 'weapon', label: 'Vertical weapon', side: 'center', durability: 72, detachable: false },
   ],
   tombstone: [

@@ -14,7 +14,7 @@ export async function createPracticeRuntime(selection: JoinOptions, roomId: stri
   emit: (snapshot: MatchState) => void) {
   const simulation = await createSimulation(roomId);
   simulation.addPlayer(LOCAL_PLAYER_ID, selection.name, selection);
-  simulation.addPlayer('practice-bot', 'House Robot', {
+  simulation.addPlayer('practice-bot', 'Practice AI', {
     botId: selection.botId === 'witchdoctor' ? 'tombstone' : 'witchdoctor', paint: 'signature',
   });
   simulation.setReady('practice-bot', true);

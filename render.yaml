@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: battlebots-arena
+    name: circuit-yard
     branch: codex/arena-demo
     runtime: node
     plan: free

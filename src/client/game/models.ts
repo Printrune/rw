@@ -7,9 +7,8 @@ import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import type { BotId, PaintId } from '../../shared/protocol';
 import type { DamagePartId, RobotDamage } from '../../shared/damage';
 import { ModelBuilder } from './models/geometry';
-import { createLiveries, makeMaterials } from './models/materials';
-import { buildWitchDoctor } from './models/witchdoctor';
-import { buildTombstone } from './models/tombstone';
+import { makeMaterials } from './models/materials';
+import { buildRunningGear, buildCairn, buildDaybreak } from './models/machines';
 import { DamageVisuals } from './models/damage';
 
 export interface BotModel {
@@ -28,7 +27,7 @@ export interface BotModel {
   dispose(): void;
 }
 
-/** Arena materials stay inexpensive; reconstructed robot surfaces use PBR. */
+/** Arena materials stay inexpensive; robot surfaces use PBR. */
 export function material(scene: Scene, name: string, color: string, shine = 0.25): StandardMaterial {
   const result = new StandardMaterial(name, scene);
   result.diffuseColor = Color3.FromHexString(color);
@@ -37,14 +36,14 @@ export function material(scene: Scene, name: string, color: string, shine = 0.25
   return result;
 }
 
-/** Photo-derived models. References and provenance live in assets/reference. */
+/** Create the selected machine and its independently animated assemblies. */
 export function makeBot(scene: Scene, botId: BotId, paint: PaintId, id: string): BotModel {
   const builder = new ModelBuilder(scene, id);
-  const liveries = createLiveries(scene, id, botId, paint);
-  const mats = makeMaterials(scene, id, botId, paint, liveries);
+  const mats = makeMaterials(scene, id, botId, paint);
+  buildRunningGear(builder, mats, botId);
   const selfRighter = botId === 'witchdoctor'
-    ? buildWitchDoctor(builder, mats)
-    : (buildTombstone(builder, mats), undefined);
+    ? buildCairn(builder, mats)
+    : (buildDaybreak(builder, mats), undefined);
   const meshes = builder.finish();
   const damageVisuals = new DamageVisuals(scene, builder.root, botId, builder.parts, id);
   meshes.push(...damageVisuals.artifacts);
@@ -60,7 +59,6 @@ export function makeBot(scene: Scene, botId: BotId, paint: PaintId, id: string):
       builder.root.dispose(false);
       glow.dispose();
       for (const mat of Object.values(mats)) mat.dispose(false, false);
-      for (const texture of liveries.textures) texture.dispose();
     },
   };
 }
