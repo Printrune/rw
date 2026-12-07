@@ -58,7 +58,9 @@ export function makeBot(scene: Scene, botId: BotId, paint: PaintId, id: string):
       damageVisuals.dispose();
       builder.root.dispose(false);
       glow.dispose();
+      mats.steel.albedoTexture?.dispose();
       for (const mat of Object.values(mats)) mat.dispose(false, false);
     },
   };
 }
+

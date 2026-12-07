@@ -175,6 +175,35 @@ export class ModelBuilder {
     return this.add(mesh, mat, parent);
   }
 
+  /** Convex folded plate. Independent faces keep the highlight crisp at each fold. */
+  panel(name: string, outline: readonly Point2[], height: number, bevel: number, position: Point3, mat: Material, parent = this.root): Mesh {
+    const cx = outline.reduce((sum, p) => sum + p[0], 0) / outline.length;
+    const cz = outline.reduce((sum, p) => sum + p[1], 0) / outline.length;
+    const vertices: number[] = [], indices: number[] = [], uvs: number[] = [];
+    const ring = (scale: number, y: number): Point3[] => outline.map(([x,z]) => [cx+(x-cx)*scale, y, cz+(z-cz)*scale]);
+    const bottom = ring(0.97, -height/2), waist = ring(1, -height/4), top = ring(1-bevel, height/2);
+    function face(points: Point3[]) {
+      const start = vertices.length/3;
+      for (const p of points) { vertices.push(...p); uvs.push(p[0], p[2]+p[1]); }
+      for (let i=1; i<points.length-1; i++) indices.push(start, start+i, start+i+1);
+    }
+    // Babylon uses clockwise front faces viewed from outside.
+    const area = outline.reduce((sum, p, i) => {
+      const q = outline[(i+1)%outline.length]!;
+      return sum + p[0]*q[1] - q[0]*p[1];
+    }, 0);
+    if (area < 0) { top.reverse(); waist.reverse(); bottom.reverse(); }
+    face(top); face([...bottom].reverse());
+    for (let i=0; i<top.length; i++) {
+      const j=(i+1)%top.length;
+      face([bottom[i]!,bottom[j]!,waist[j]!,waist[i]!]);
+      face([waist[i]!,waist[j]!,top[j]!,top[i]!]);
+    }
+    const mesh = this.vertexMesh(name,vertices,indices,uvs,mat,parent);
+    mesh.position.set(...position);
+    return mesh;
+  }
+
   bolt(position: Point3, diameter: number, mat: Material, axis: 'x' | 'y' | 'z' = 'y', parent = this.root): Mesh[] {
     return [
       this.cylinder('washer', diameter * 1.42, diameter * 0.12, position, mat, axis, parent, 12),
@@ -254,3 +283,4 @@ export class ModelBuilder {
     return optimized;
   }
 }
+

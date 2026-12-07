@@ -89,6 +89,9 @@ export class DamageVisuals {
           coating.albedoTexture = originalMaterial.albedoTexture;
           coating.metallic = originalMaterial.metallic; coating.roughness = originalMaterial.roughness;
           coating.environmentIntensity = originalMaterial.environmentIntensity;
+          coating.clearCoat.isEnabled = originalMaterial.clearCoat.isEnabled;
+          coating.clearCoat.intensity = originalMaterial.clearCoat.intensity;
+          coating.clearCoat.roughness = originalMaterial.clearCoat.roughness;
           coating.backFaceCulling = originalMaterial.backFaceCulling;
           coating.emissiveColor.copyFrom(originalMaterial.emissiveColor);
           child.material = coating;
@@ -280,3 +283,4 @@ export class DamageVisuals {
     this.material.dispose(false, false); this.texture?.dispose();
   }
 }
+
